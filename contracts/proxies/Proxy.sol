@@ -19,8 +19,4 @@ contract Proxy is Upgradeable {
             default { return(0, returndatasize()) }
         }
     }
-
-    function replaceImplementation(address impl_) public onlyOwner {
-        implementation = impl_;
-    }
 }
