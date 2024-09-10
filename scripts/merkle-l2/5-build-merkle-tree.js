@@ -4,9 +4,7 @@ const { Web3 }= require('web3');
 const fs = require('fs');
 
 
-
 function hashUserInfo(userInfo) {
-    // console.log("a", userInfo.userInfo.amount)
     return Web3.utils.soliditySha3(
         { t: 'address', v: userInfo.user }, // address
         { t: 'uint256', v: userInfo.pid }, // pid
@@ -19,7 +17,7 @@ function hashUserInfo(userInfo) {
 }
 
 
-fs.readFile('./scripts/merkle-l2/output/userinfo-poolinfo.json', 'utf8', (err, data) => {
+fs.readFile('./scripts/merkle-l2/output/3-update-user-info.json', 'utf8', (err, data) => {
     if (err) {
         console.error('Error reading file:', err);
         return;
@@ -36,10 +34,12 @@ fs.readFile('./scripts/merkle-l2/output/userinfo-poolinfo.json', 'utf8', (err, d
         console.log('Merkle Root:', root);
         
         claims = {}
+        totalDepositAmount = {}
+        
         leaves.forEach((leaf, index) => {
             proof = merkleTree.getProof(leaf).map(x => x.data.toString('hex'))
             
-            console.log('proof:', proof);
+            // console.log('proof:', proof);
             userInfo = jsonData.users[index]
             claims[userInfo.user] = {
                 index: index,
@@ -53,14 +53,15 @@ fs.readFile('./scripts/merkle-l2/output/userinfo-poolinfo.json', 'utf8', (err, d
                 proof: proof
             }
         });
-
+        
+        // console.log(totalDepositAmount);
         data = {
             merkleRoot: root,
-            // tokenTotal: tokenTotal.toHexString(),
+            totalDepositAmount: totalDepositAmount,
             claims,
         }
 
-        filename = "./scripts/merkle-l2/output/proof.json"
+        filename = "./scripts/merkle-l2/output/5-proof.json"
         const jsonString = JSON.stringify(data, null, 4);
         fs.writeFile(filename, jsonString, (err) => {
             if (err) {
@@ -75,3 +76,6 @@ fs.readFile('./scripts/merkle-l2/output/userinfo-poolinfo.json', 'utf8', (err, d
     }
 });
 
+
+// 1 preprocess handle BEAM_LP, calculate ratios
+// 2 add to users depending on the ratios
