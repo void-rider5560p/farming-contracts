@@ -5,8 +5,8 @@ import json
 SEND_TO_MAINNET = False
 LAST_REWARD_BLOCK = 934000
 
-TECH_MULTISIG = "0x902767c9e11188C985eB3494ee469E53f1b6de53"
-SAFE = BrownieSafe(TECH_MULTISIG)
+OWNER_MULTISIG = "0xe52757064e04bB7ec756C3e91aAa3acA1fD88b08"
+SAFE = BrownieSafe(OWNER_MULTISIG)
 exec(open("./scripts/env/sophon-mainnet.py").read())
 
 tx_list = []
